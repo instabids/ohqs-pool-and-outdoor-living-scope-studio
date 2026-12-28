@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this OHQS v1.13.0 Pool, Leak & Outdoor Living Scope Studio, please cite it as below."
+type: software
+title: "OHQS Pool, Leak & Outdoor Living Adaptive Scope Studio"
+version: "1.0.0"
+date-released: "2026-12-28"
+license: MIT
+repository-code: "https://github.com/instabids/ohqs-pool-and-outdoor-living-scope-studio"
+url: "https://instabids.github.io/ohqs-pool-and-outdoor-living-scope-studio/"
+authors:
+  - name: "InstaBids Labs, Inc."
+    website: "https://instabids.ai"
+abstract: >-
+  Zero-dependency, zero-cookie, zero-fetch client-side Pool, Leak Detection, Lawn/Turf,
+  Deck & Fence Adaptive Scope Studio powered by Open Home Quote Standard (OHQS v1.13.0)
+  with 75 published adaptive packs, 73 live 5-module trade packs, and 77 flagship municipal
+  .gov permit overlays across 45 U.S. states + DC (63 cities).

@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OHQS Pool, Leak &amp; Outdoor Living Scope Studio — OHQS v1.13.0</title>
+    <meta
+      name="description"
+      content="Zero-dependency, zero-cookie, zero-fetch client-side Pool, Leak Detection, Lawn/Turf, Deck &amp; Fence Scope Studio powered by OHQS v1.13.0 (75 adaptive trade packs, 73 5-module packs, 77 municipal .gov overlays across 45 U.S. states + DC / 63 cities) with adaptive light-job UX and 1-tap Send to Any Contractor exports."
+    />
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --ink: #0f172a;
+        --muted: #475569;
+        --border: #e2e8f0;
+        --accent: #0f766e;
+        --accent-soft: #f0fdfa;
+        --warn-bg: #fffbeb;
+        --warn-border: #f59e0b;
+        --warn-ink: #78350f;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+      header.hero { background: #0f172a; color: #f8fafc; padding: 2.1rem 1.25rem 1.9rem; }
+      .wrap { max-width: 1120px; margin: 0 auto; }
+      .eyebrow { margin: 0 0 0.35rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: #5eead4; font-weight: 700; }
+      h1 { margin: 0 0 0.6rem; font-size: 1.85rem; letter-spacing: -0.02em; }
+      .lead { margin: 0 0 0.85rem; color: #e2e8f0; max-width: 80ch; font-size: 0.98rem; }
+      .links { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+      .links a { display: inline-block; padding: 0.44rem 0.85rem; border-radius: 8px; text-decoration: none; font-size: 0.85rem; font-weight: 600; background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+      .links a.primary { background: #14b8a6; border-color: #14b8a6; color: #042f2e; }
+      main { padding: 1.5rem 1.25rem 3rem; }
+      .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.8rem; margin-bottom: 1.25rem; }
+      .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 0.85rem 1rem; }
+      .stat strong { display: block; font-size: 1.35rem; }
+      .stat span { font-size: 0.8rem; color: var(--muted); }
+      .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; margin-top: 1.15rem; }
+      .card h2 { margin: 0 0 0.35rem; font-size: 1.2rem; }
+      .sub { margin: 0 0 0.85rem; font-size: 0.88rem; color: var(--muted); }
+      .pill-group { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.55rem 0 0.9rem; }
+      button.pill { border: 1px solid #cbd5e1; background: #fff; color: #1e293b; border-radius: 999px; padding: 0.34rem 0.72rem; font-size: 0.8rem; cursor: pointer; font-weight: 600; }
+      button.pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .toolbar { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 0.65rem 0 0.9rem; }
+      select, input[type="number"], input[type="text"] { padding: 0.46rem 0.68rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.88rem; background: #fff; color: var(--ink); }
+      button.btn { border: 1px solid #cbd5e1; background: #fff; color: #0f172a; border-radius: 8px; padding: 0.46rem 0.85rem; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+      button.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .badge { display: inline-block; border-radius: 6px; padding: 0.16rem 0.52rem; font-size: 0.76rem; font-weight: 700; margin-right: 0.35rem; background: #e2e8f0; color: #1e293b; }
+      .badge.light { background: #dcfce7; color: #166534; }
+      .badge.standard { background: #e0f2fe; color: #075985; }
+      .badge.heavy { background: #fef3c7; color: #92400e; }
+      .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+      .box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1rem; }
+      .box h3 { margin: 0 0 0.4rem; font-size: 0.95rem; }
+      .box ul { margin: 0.25rem 0 0; padding-left: 1.15rem; font-size: 0.87rem; }
+      .box li { margin: 0.22rem 0; }
+      .notice { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-ink); border-radius: 10px; padding: 0.75rem 0.95rem; font-size: 0.85rem; margin: 0.65rem 0; }
+      .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 0.75rem; }
+      .calc-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem; }
+      .calc-card label { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 0.35rem; }
+      .calc-card input { width: 100%; margin-top: 0.15rem; }
+      .calc-out { margin-top: 0.55rem; font-weight: 700; font-size: 0.86rem; color: var(--accent); }
+      table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 0.6rem; }
+      th, td { border: 1px solid var(--border); padding: 0.48rem 0.6rem; text-align: left; }
+      th { background: #f1f5f9; }
+      footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.83rem; color: var(--muted); }
+      footer a { color: var(--accent); }
+      @media print { header.hero, .no-print, footer { display: none !important; } body { background: #fff; } .card { border: 1px solid #94a3b8; break-inside: avoid; } }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <p class="eyebrow">InstaBids Open Source · OHQS v1.13.0 · Zero Storage · Zero Fetch</p>
+        <h1>Pool, Leak &amp; Outdoor Living Adaptive Scope Studio</h1>
+        <p class="lead">
+          Build one written project scope across the complete Wave 20 Pool &amp; Leak family, Lawn/Artificial Turf, Deck, Fence, Concrete, and Tree scopes — plus all 75 OHQS v1.13.0 adaptive packs and 77 flagship municipal <code>.gov</code> permit overlays across 45 U.S. states + DC (63 cities, incl. Phoenix, AZ &amp; Tampa, FL). Automatically hides permit clutter on <code>light</code> / no-permit jobs and exports 1-tap offline <strong>Send to Any Contractor</strong> packets for anonymous <code>Bidder A / Bidder B / Bidder C</code> comparisons.
+        </p>
+        <div class="links">
+          <a class="primary" href="https://instabids.ai/us/scope-checklists/contractor-bid-sheet-builder" rel="nofollow noopener noreferrer">Live Bid-Sheet Builder</a>
+          <a href="https://instabids.ai/us/tools/contractor-written-scope-and-change-order-builder" rel="nofollow noopener noreferrer">Scope &amp; Change-Order Builder</a>
+          <a href="https://instabids.ai/us/building-permits" rel="nofollow noopener noreferrer">U.S. Permit Hub</a>
+          <a href="https://instabids.ai/us/scope-checklists/coverage" rel="nofollow noopener noreferrer">OHQS Coverage Matrix</a>
+          <a href="https://github.com/instabids/ohqs-pool-and-outdoor-living-scope-studio" rel="noopener noreferrer">GitHub Repo</a>
+          <a href="https://instabids.github.io/" rel="noopener noreferrer">Open Source Hub</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="stats no-print" aria-label="OHQS v1.13.0 bundled counts">
+        <div class="stat"><strong>75 / 73</strong><span>OHQS v1.13.0 Adaptive Forms / 5-Module Packs</span></div>
+        <div class="stat"><strong>77 / 63</strong><span>Flagship .gov Overlays (45 States + DC / 63 Cities)</span></div>
+        <div class="stat"><strong>Pool + Outdoor</strong><span>6 Pool/Leak Packs + Lawn, Turf, Deck, Fence, Tree</span></div>
+        <div class="stat"><strong>Bidder A / B / C</strong><span>Pre-Pick Anonymity · Zero Prices · Zero Cookies</span></div>
+      </section>
+
+      <section class="card">
+        <h2>1. Pick a Pool, Outdoor Living, or Home Trade Scope (75 OHQS v1.13.0 Packs)</h2>
+        <p class="sub">
+          Compare how adaptive <code>complexity_tier</code> and <code>permit_relevance</code> streamline routine jobs (<code>pool_service.maintenance</code>, <code>lawn_mowing.maintenance</code>) while surfacing full pool-barrier, fence, deck, and bonding submittal checklists on structural jobs.
+        </p>
+        <div class="no-print">
+          <div style="font-size:0.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;">Pool &amp; Leak Family Quick-Picks</div>
+          <div id="pool-pills" class="pill-group"></div>
+          <div style="font-size:0.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;">Lawn, Artificial Turf &amp; Outdoor Living Quick-Picks</div>
+          <div id="outdoor-pills" class="pill-group"></div>
+        </div>
+        <div class="toolbar no-print">
+          <label for="pack-select" style="font-size:0.84rem;font-weight:600;">All 75 Packs:</label>
+          <select id="pack-select" aria-label="Select any of the 75 OHQS v1.13.0 packs"></select>
+          <label for="project-title" style="font-size:0.84rem;font-weight:600;">Project Label:</label>
+          <input id="project-title" type="text" placeholder="Backyard pool &amp; fence scope (no PII)" size="28" />
+          <button type="button" id="btn-print" class="btn primary">Send to Any Contractor: Print / PDF</button>
+          <button type="button" id="btn-md" class="btn">Download Markdown (.md)</button>
+          <button type="button" id="btn-csv" class="btn">Download CSV (.csv)</button>
+          <button type="button" id="btn-json" class="btn">Download JSON (.json)</button>
+        </div>
+        <div id="pack-badges" style="margin-bottom:0.5rem;"></div>
+        <div id="pack-summary" style="font-size:0.86rem;color:var(--muted);margin-bottom:0.75rem;"></div>
+        <div class="grid2">
+          <div class="box">
+            <h3>Included Scope Line Items</h3>
+            <ul id="scope-list"></ul>
+          </div>
+          <div class="box">
+            <h3>Explicit Exclusions &amp; Clarifications</h3>
+            <ul id="excl-list"></ul>
+          </div>
+          <div class="box">
+            <h3>Site Measurements &amp; Material Variants</h3>
+            <ul id="meas-list"></ul>
+          </div>
+          <div class="box">
+            <h3>Safe Photo Documentation (§3.5 Ground-Level / Dry-Footing)</h3>
+            <ul id="photo-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card no-print">
+        <h2>2. Pure-Math Pool &amp; Outdoor Geometry Strip (Zero Invented Prices)</h2>
+        <p class="sub">Deterministic physical sizing helpers to attach real measurements to your contractor bid sheet.</p>
+        <div class="calc-grid">
+          <div class="calc-card">
+            <strong>Pool Volume &amp; 8-hr Turnover GPM</strong>
+            <label>Length (ft)<input id="p-len" type="number" min="1" step="1" value="30" /></label>
+            <label>Width (ft)<input id="p-wid" type="number" min="1" step="1" value="15" /></label>
+            <label>Avg Depth (ft)<input id="p-dep" type="number" min="1" step="0.5" value="5" /></label>
+            <div id="out-pool" class="calc-out"></div>
+          </div>
+          <div class="calc-card">
+            <strong>Fence Run (8 ft Post Spacing)</strong>
+            <label>Total Run (ft)<input id="f-run" type="number" min="1" step="1" value="120" /></label>
+            <label>Bags / Post<input id="f-bags" type="number" min="0" step="1" value="2" /></label>
+            <div id="out-fence" class="calc-out"></div>
+          </div>
+          <div class="calc-card">
+            <strong>Deck Footprint (5.5 in Boards + 10%)</strong>
+            <label>Length (ft)<input id="d-len" type="number" min="1" step="1" value="16" /></label>
+            <label>Width (ft)<input id="d-wid" type="number" min="1" step="1" value="12" /></label>
+            <div id="out-deck" class="calc-out"></div>
+          </div>
+          <div class="calc-card">
+            <strong>Artificial Turf / Lawn Area</strong>
+            <label>Length (ft)<input id="t-len" type="number" min="1" step="1" value="30" /></label>
+            <label>Width (ft)<input id="t-wid" type="number" min="1" step="1" value="15" /></label>
+            <div id="out-turf" class="calc-out"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="permit-section">
+        <h2>3. Adaptive Municipal .gov Permit Reference (77 Overlays · 45 States + DC · 63 Cities)</h2>
+        <div id="adaptive-banner" class="notice" style="display:none;"></div>
+        <div id="permit-controls" class="toolbar no-print">
+          <label for="overlay-select" style="font-size:0.84rem;font-weight:600;">Select Municipal Overlay:</label>
+          <select id="overlay-select" aria-label="Select one of 77 municipal permit overlays"></select>
+        </div>
+        <div id="permit-host"></div>
+      </section>
+
+      <section class="card">
+        <h2>4. Anonymous Three-Bid Comparison Matrix (Pre-Pick Anonymity)</h2>
+        <p class="sub">
+          Homeowners anywhere in the US can post a job; once you send it, InstaBids finds contractors to bid on it. Keep bidder identities hidden until you select a written scope.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Scope Check Item</th>
+              <th>Bidder A</th>
+              <th>Bidder B</th>
+              <th>Bidder C</th>
+            </tr>
+          </thead>
+          <tbody id="bid-matrix-body"></tbody>
+        </table>
+      </section>
+
+      <footer>
+        Studio code: <strong>MIT License</strong>. Bundled OHQS v1.13.0 packs &amp; municipal `.gov` overlays: <strong>CC BY 4.0</strong> by
+        <strong>InstaBids Labs, Inc.</strong> (<a href="https://instabids.ai" rel="nofollow noopener noreferrer">instabids.ai</a>).
+        Informational public-record summaries only — not legal advice. InstaBids does not check, verify, or require contractor licenses or insurance.
+      </footer>
+    </main>
+
+    <script src="./studio-data.js"></script>
+    <script>
+      (function () {
+        const DATA = window.OHQS_POOL_OUTDOOR_DATA;
+        const POOL_PIDS = [
+          "pool_service.maintenance",
+          "swimming_pool.repair",
+          "pool_leak_detection.repair",
+          "pool_equipment.replacement",
+          "swimming_pool.installation",
+          "swimming_pool.renovation"
+        ];
+        const OUTDOOR_PIDS = [
+          "lawn_mowing.maintenance",
+          "artificial_turf.installation",
+          "artificial_turf.repair",
+          "landscaping.installation",
+          "deck.installation",
+          "fence.installation",
+          "concrete.installation",
+          "tree_removal.maintenance"
+        ];
+
+        const tradesById = new Map(DATA.trades.map((t) => [t.pack_id, t]));
+        const state = {
+          packId: "pool_service.maintenance",
+          overlayId: "az-phoenix__work-exempt-from-permit-building-and-electrical",
+          showPermitsOverride: false
+        };
+
+        const el = (id) => document.getElementById(id);
+        const clear = (node) => { while (node.firstChild) node.removeChild(node.firstChild); };
+
+        function addListItems(ul, items, fallback) {
+          clear(ul);
+          const list = items && items.length ? items : [fallback];
+          list.forEach((txt) => {
+            const li = document.createElement("li");
+            li.textContent = txt;
+            ul.appendChild(li);
+          });
+        }
+
+        function renderPills(containerId, pids) {
+          const host = el(containerId);
+          clear(host);
+          pids.forEach((pid) => {
+            if (!tradesById.has(pid)) return;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "pill" + (state.packId === pid ? " active" : "");
+            btn.textContent = pid;
+            btn.addEventListener("click", () => {
+              state.packId = pid;
+              state.showPermitsOverride = false;
+              el("pack-select").value = pid;
+              renderAll();
+            });
+            host.appendChild(btn);
+          });
+        }
+
+        function computeGeometry() {
+          const pLen = Math.max(1, Number(el("p-len").value) || 30);
+          const pWid = Math.max(1, Number(el("p-wid").value) || 15);
+          const pDep = Math.max(1, Number(el("p-dep").value) || 5);
+          const gallons = Math.round(pLen * pWid * pDep * 7.480519);
+          const gpm = Math.round((gallons / 480) * 100) / 100;
+          el("out-pool").textContent = gallons.toLocaleString() + " US gal · " + gpm + " GPM (8h turnover)";
+
+          const fRun = Math.max(1, Number(el("f-run").value) || 120);
+          const fBags = Math.max(0, Number(el("f-bags").value) || 2);
+          const sections = Math.ceil(fRun / 8);
+          const posts = sections + 1;
+          el("out-fence").textContent = sections + " sections · " + posts + " posts · " + (posts * fBags) + " concrete bags";
+
+          const dLen = Math.max(1, Number(el("d-len").value) || 16);
+          const dWid = Math.max(1, Number(el("d-wid").value) || 12);
+          const rows = Math.ceil((dWid * 12) / (5.5 + 0.125));
+          const linFt = Math.round(rows * dLen * 1.1 * 100) / 100;
+          const boards = Math.ceil(linFt / 12);
+          el("out-deck").textContent = (dLen * dWid) + " sq ft · " + rows + " rows · " + boards + " boards (12 ft)";
+
+          const tLen = Math.max(1, Number(el("t-len").value) || 30);
+          const tWid = Math.max(1, Number(el("t-wid").value) || 15);
+          const tArea = tLen * tWid;
+          const rollFt = Math.round(((tArea * 1.1) / 15) * 100) / 100;
+          const infill = Math.round(tArea * 1.5);
+          el("out-turf").textContent = tArea + " sq ft · " + rollFt + " ft (15 ft roll) · " + infill + " lb infill";
+
+          return {
+            pool_gallons: gallons,
+            pool_gpm_8h: gpm,
+            fence_sections: sections,
+            fence_posts: posts,
+            deck_sqft: dLen * dWid,
+            deck_boards_12ft: boards,
+            turf_sqft: tArea,
+            turf_infill_lbs: infill
+          };
+        }
+
+        function renderPermits(trade) {
+          const isLightNoPermit = trade.complexity_tier === "light" || trade.permit_relevance === "none";
+          const banner = el("adaptive-banner");
+          const controls = el("permit-controls");
+          const host = el("permit-host");
+          clear(banner);
+          clear(host);
+
+          if (isLightNoPermit && !state.showPermitsOverride) {
+            banner.style.display = "block";
+            const msg = document.createElement("span");
+            msg.textContent = "Streamlined light/routine scope (" + trade.pack_id + " · complexity_tier=" + trade.complexity_tier + ", permit_relevance=" + trade.permit_relevance + "): municipal permit checklists are hidden by default to keep your bid sheet crisp. ";
+            const toggleBtn = document.createElement("button");
+            toggleBtn.type = "button";
+            toggleBtn.className = "btn";
+            toggleBtn.textContent = "Show all 77 municipal overlays";
+            toggleBtn.addEventListener("click", () => {
+              state.showPermitsOverride = true;
+              renderPermits(trade);
+            });
+            banner.appendChild(msg);
+            banner.appendChild(toggleBtn);
+            controls.style.display = "none";
+            return;
+          }
+
+          banner.style.display = isLightNoPermit ? "block" : "none";
+          if (isLightNoPermit) {
+            const msg = document.createElement("span");
+            msg.textContent = "Showing all 77 municipal overlays (override active for " + trade.pack_id + "). ";
+            const hideBtn = document.createElement("button");
+            hideBtn.type = "button";
+            hideBtn.className = "btn";
+            hideBtn.textContent = "Re-hide permit section";
+            hideBtn.addEventListener("click", () => {
+              state.showPermitsOverride = false;
+              renderPermits(trade);
+            });
+            banner.appendChild(msg);
+            banner.appendChild(hideBtn);
+          }
+          controls.style.display = "flex";
+
+          const ov = DATA.overlays.find((o) => o.overlay_id === state.overlayId) || DATA.overlays[0];
+          const box = document.createElement("div");
+          box.className = "box";
+
+          const h3 = document.createElement("h3");
+          h3.textContent = ov.city + ", " + ov.state + " — " + ov.ordinance_or_packet;
+          box.appendChild(h3);
+
+          const meta = document.createElement("p");
+          meta.style.fontSize = "0.84rem";
+          meta.style.color = "#475569";
+          meta.textContent = ov.local_building_department + " · Checked " + ov.checked_on + " · Overlay ID: " + ov.overlay_id;
+          box.appendChild(meta);
+
+          const sumP = document.createElement("p");
+          sumP.style.fontSize = "0.88rem";
+          sumP.textContent = ov.permit_required_summary_en;
+          box.appendChild(sumP);
+
+          if (ov.submittal_checklist && ov.submittal_checklist.length) {
+            const sh = document.createElement("strong");
+            sh.textContent = "Submittal Checklist:";
+            box.appendChild(sh);
+            const ul = document.createElement("ul");
+            ov.submittal_checklist.forEach((item) => {
+              const li = document.createElement("li");
+              li.textContent = item;
+              ul.appendChild(li);
+            });
+            box.appendChild(ul);
+          }
+
+          const srcP = document.createElement("p");
+          srcP.style.fontSize = "0.82rem";
+          srcP.style.marginTop = "0.6rem";
+          const srcLbl = document.createElement("strong");
+          srcLbl.textContent = "Official Sources: ";
+          srcP.appendChild(srcLbl);
+          ov.source_urls.forEach((u, idx) => {
+            if (idx > 0) srcP.appendChild(document.createTextNode(" · "));
+            const a = document.createElement("a");
+            a.href = u;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = u;
+            srcP.appendChild(a);
+          });
+          box.appendChild(srcP);
+
+          const disc = document.createElement("div");
+          disc.className = "notice";
+          disc.textContent = ov.public_disclaimer;
+          box.appendChild(disc);
+
+          host.appendChild(box);
+        }
+
+        function buildExportObject() {
+          const trade = tradesById.get(state.packId);
+          const ov = DATA.overlays.find((o) => o.overlay_id === state.overlayId) || DATA.overlays[0];
+          const isLightNoPermit = trade.complexity_tier === "light" || trade.permit_relevance === "none";
+          return {
+            standard: "OHQS v1.13.0",
+            project_label: (el("project-title").value || "").trim() || ("Written Scope — " + trade.pack_id),
+            pack_id: trade.pack_id,
+            job_mode: trade.job_mode,
+            complexity_tier: trade.complexity_tier,
+            permit_relevance: trade.permit_relevance,
+            scope_items: trade.scope_items,
+            exclusions: trade.exclusions,
+            site_measurements: trade.site_measurements,
+            photo_guidance: trade.photo_asks,
+            geometry_notes: computeGeometry(),
+            municipal_overlay: (!isLightNoPermit || state.showPermitsOverride)
+              ? {
+                  overlay_id: ov.overlay_id,
+                  city: ov.city,
+                  state: ov.state,
+                  ordinance_or_packet: ov.ordinance_or_packet,
+                  source_urls: ov.source_urls,
+                  public_disclaimer: ov.public_disclaimer
+                }
+              : null,
+            anonymous_bidders: ["Bidder A", "Bidder B", "Bidder C"]
+          };
+        }
+
+        function buildMarkdown(pkg) {
+          const lines = [
+            "# " + pkg.project_label,
+            "",
+            "- Standard: " + pkg.standard,
+            "- Pack ID: `" + pkg.pack_id + "` (`" + pkg.job_mode + "`)",
+            "- Adaptive Profile: `complexity_tier=" + pkg.complexity_tier + "`, `permit_relevance=" + pkg.permit_relevance + "`",
+            "- Anonymous Comparison Slots: Bidder A | Bidder B | Bidder C",
+            "",
+            "## Scope Items",
+            ...pkg.scope_items.map((s) => "- [ ] " + s),
+            "",
+            "## Exclusions & Clarifications",
+            ...pkg.exclusions.map((e) => "- " + e),
+            "",
+            "## Site Measurements",
+            ...pkg.site_measurements.map((m) => "- " + m),
+            "",
+            "## Pure-Math Geometry Notes",
+            "- Pool Volume: " + pkg.geometry_notes.pool_gallons + " US gal (" + pkg.geometry_notes.pool_gpm_8h + " GPM @ 8h turnover)",
+            "- Fence Run: " + pkg.geometry_notes.fence_sections + " sections, " + pkg.geometry_notes.fence_posts + " posts",
+            "- Deck: " + pkg.geometry_notes.deck_sqft + " sq ft, " + pkg.geometry_notes.deck_boards_12ft + " boards (12 ft)",
+            "- Turf / Lawn: " + pkg.geometry_notes.turf_sqft + " sq ft (" + pkg.geometry_notes.turf_infill_lbs + " lb infill)"
+          ];
+          if (pkg.municipal_overlay) {
+            lines.push(
+              "",
+              "## Municipal Permit Reference",
+              "- Jurisdiction: " + pkg.municipal_overlay.city + ", " + pkg.municipal_overlay.state,
+              "- Reference: " + pkg.municipal_overlay.ordinance_or_packet,
+              "- Sources: " + pkg.municipal_overlay.source_urls.join(", "),
+              "- Disclaimer: " + pkg.municipal_overlay.public_disclaimer
+            );
+          }
+          return lines.join("\n") + "\n";
+        }
+
+        function downloadFile(filename, content, mime) {
+          const blob = new Blob([content], { type: mime });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }
+
+        function renderAll() {
+          const trade = tradesById.get(state.packId) || DATA.trades[0];
+          renderPills("pool-pills", POOL_PIDS);
+          renderPills("outdoor-pills", OUTDOOR_PIDS);
+
+          const badges = el("pack-badges");
+          clear(badges);
+          [
+            { text: "complexity_tier: " + trade.complexity_tier, cls: "badge " + trade.complexity_tier },
+            { text: "permit_relevance: " + trade.permit_relevance, cls: "badge" },
+            { text: "job_mode: " + trade.job_mode, cls: "badge" },
+            { text: trade.has_five_module ? "5-module pack" : "core bilingual form", cls: "badge" }
+          ].forEach((b) => {
+            const sp = document.createElement("span");
+            sp.className = b.cls;
+            sp.textContent = b.text;
+            badges.appendChild(sp);
+          });
+
+          el("pack-summary").textContent =
+            "Pack `" + trade.pack_id + "` · " + trade.question_count + " bilingual intake questions · " +
+            trade.scope_items.length + " scope items · " + trade.exclusions.length + " explicit exclusions · " +
+            trade.site_measurements.length + " measurements.";
+
+          addListItems(el("scope-list"), trade.scope_items, "Confirm baseline written scope items.");
+          addListItems(el("excl-list"), trade.exclusions, "State any excluded items explicitly in writing.");
+          const measCombined = (trade.variants || []).map((v) => "System variant: " + v).concat(trade.site_measurements || []);
+          addListItems(el("meas-list"), measCombined, "Attach ground-level physical dimensions.");
+          addListItems(el("photo-list"), trade.photo_asks, "Capture clear ground-level, dry-footing photos from a safe distance.");
+
+          const tbody = el("bid-matrix-body");
+          clear(tbody);
+          const rows = trade.scope_items.slice(0, 6).concat(["Written exclusion list matches scope", "Timeline & milestone schedule"]);
+          rows.forEach((label) => {
+            const tr = document.createElement("tr");
+            const td0 = document.createElement("td");
+            td0.textContent = label;
+            tr.appendChild(td0);
+            ["Included / Excluded", "Included / Excluded", "Included / Excluded"].forEach((ph) => {
+              const td = document.createElement("td");
+              td.textContent = ph;
+              tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+          });
+
+          renderPermits(trade);
+          computeGeometry();
+        }
+
+        // Populate selectors
+        const packSelect = el("pack-select");
+        DATA.trades.forEach((t) => {
+          const opt = document.createElement("option");
+          opt.value = t.pack_id;
+          opt.textContent = t.pack_id + " (" + t.complexity_tier + " / permit: " + t.permit_relevance + ")";
+          packSelect.appendChild(opt);
+        });
+        packSelect.value = state.packId;
+        packSelect.addEventListener("change", () => {
+          state.packId = packSelect.value;
+          state.showPermitsOverride = false;
+          renderAll();
+        });
+
+        const ovSelect = el("overlay-select");
+        DATA.overlays.forEach((o) => {
+          const opt = document.createElement("option");
+          opt.value = o.overlay_id;
+          opt.textContent = o.state + " — " + o.city + " (" + o.trade_slug + ")";
+          ovSelect.appendChild(opt);
+        });
+        ovSelect.value = state.overlayId;
+        ovSelect.addEventListener("change", () => {
+          state.overlayId = ovSelect.value;
+          renderAll();
+        });
+
+        ["p-len", "p-wid", "p-dep", "f-run", "f-bags", "d-len", "d-wid", "t-len", "t-wid"].forEach((id) => {
+          el(id).addEventListener("input", computeGeometry);
+        });
+
+        el("btn-print").addEventListener("click", () => window.print());
+        el("btn-md").addEventListener("click", () => {
+          const pkg = buildExportObject();
+          downloadFile("ohqs-" + pkg.pack_id.replace(".", "-") + "-scope.md", buildMarkdown(pkg), "text/markdown;charset=utf-8");
+        });
+        el("btn-csv").addEventListener("click", () => {
+          const pkg = buildExportObject();
+          const esc = (s) => '"' + String(s).replace(/"/g, '""') + '"';
+          const csvRows = [["Section", "Item", "Bidder A", "Bidder B", "Bidder C"].map(esc).join(",")];
+          pkg.scope_items.forEach((s) => csvRows.push(["Scope", s, "", "", ""].map(esc).join(",")));
+          pkg.exclusions.forEach((e) => csvRows.push(["Exclusion", e, "", "", ""].map(esc).join(",")));
+          downloadFile("ohqs-" + pkg.pack_id.replace(".", "-") + "-bid-matrix.csv", csvRows.join("\n") + "\n", "text/csv;charset=utf-8");
+        });
+        el("btn-json").addEventListener("click", () => {
+          const pkg = buildExportObject();
+          downloadFile("ohqs-" + pkg.pack_id.replace(".", "-") + "-scope.json", JSON.stringify(pkg, null, 2) + "\n", "application/json;charset=utf-8");
+        });
+
+        renderAll();
+      })();
+    </script>
+  </body>
+</html>

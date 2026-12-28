@@ -1,0 +1,10 @@
+{
+  "projectTitle": "OHQS Pool, Leak & Outdoor Living Adaptive Scope Studio",
+  "description": "Zero-dependency, zero-cookie, zero-fetch client-side Pool, Leak Detection, Lawn/Turf, Deck & Fence Adaptive Scope Studio powered by OHQS v1.13.0 (75 adaptive trade packs, 73 live 5-module packs, and 77 flagship municipal .gov permit overlays across 45 U.S. states + DC / 63 cities) with 1-tap Send to Any Contractor exports.",
+  "folders": ["site", "scripts", "tests"],
+  "rules": [
+    "Keep zero cookies, zero browser storage, zero remote fetch, and zero innerHTML.",
+    "Respect v1.1 complexity_tier and permit_relevance adaptive streamlining and preserve pre-pick anonymity (Bidder A / B / C).",
+    "Compute physical geometry only — never invent dollar prices or contractor credential claims."
+  ]
+}
