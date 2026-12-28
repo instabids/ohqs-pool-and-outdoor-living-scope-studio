@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate ohqs-pool-and-outdoor-living-scope-studio bundled OHQS v1.13.0 data (75/73/77), widened §3.5 safety, DOM safety, and link hygiene."""
+"""Validate ohqs-pool-and-outdoor-living-scope-studio bundled OHQS v1.14.0 data (83/81/77), widened §3.5 safety, DOM safety, and link hygiene."""
 
 from __future__ import annotations
 
@@ -11,15 +11,11 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 
 EXCLUDED_STATES = {"UT", "NJ", "CT", "RI", "ID"}
-STAGED_EXCLUDED_PACKS = {
-    "adu.installation",
-    "concrete_leveling.repair",
-    "epoxy_garage_floor.installation",
-    "french_drain.installation",
-    "gutter_guard.installation",
-    "metal_roofing.installation",
-    "spray_foam_insulation.installation",
-    "water_softener.installation",
+EXCLUDED_PACKS = {
+    "retaining_wall.installation",
+    "sprinkler_system.installation",
+    "sprinkler_system.repair",
+    "stucco.repair",
 }
 REQUIRED_POOL_OUTDOOR_PACKS = {
     "pool_service.maintenance",
@@ -67,18 +63,18 @@ def main() -> None:
 
     trades = bundle["trades"]
     overlays = bundle["overlays"]
-    assert bundle["ohqs_version"] == "1.13.0"
-    assert len(trades) == 75, f"Expected 75 published trades, got {len(trades)}"
+    assert bundle["ohqs_version"] == "1.14.0"
+    assert len(trades) == 83, f"Expected 83 published trades, got {len(trades)}"
     trade_ids = {t["pack_id"] for t in trades}
     assert REQUIRED_POOL_OUTDOOR_PACKS.issubset(trade_ids), f"Missing pool/outdoor packs: {REQUIRED_POOL_OUTDOOR_PACKS - trade_ids}"
-    assert not (trade_ids & STAGED_EXCLUDED_PACKS), f"Excluded staged pack leaked: {trade_ids & STAGED_EXCLUDED_PACKS}"
+    assert not (trade_ids & EXCLUDED_PACKS), f"Excluded staged pack leaked: {trade_ids & EXCLUDED_PACKS}"
 
     for t in trades:
         assert t["complexity_tier"] in {"light", "standard", "heavy"}, f"Bad complexity_tier on {t['pack_id']}"
         assert t["permit_relevance"] in {"none", "conditional", "typical"}, f"Bad permit_relevance on {t['pack_id']}"
 
     five_mod = [t for t in trades if t["has_five_module"]]
-    assert len(five_mod) == 73, f"Expected 73 5-module packs, got {len(five_mod)}"
+    assert len(five_mod) == 81, f"Expected 81 5-module packs, got {len(five_mod)}"
     for t in five_mod:
         assert len(t["scope_items"]) > 0, f"Empty scope_items on {t['pack_id']}"
         assert len(t["exclusions"]) > 0, f"Empty exclusions on {t['pack_id']}"
@@ -143,7 +139,7 @@ def main() -> None:
     print(
         f"POOL_OUTDOOR_STUDIO_OK trades={len(trades)} five_module={len(five_mod)} "
         f"overlays={len(overlays)} jurisdictions={len(states)} cities={len(cities)} "
-        f"phoenix=live tampa=live wave20_pool=4/4 staged_excluded=8/8 zero_fetch=true zero_innerHTML=true"
+        f"phoenix=live tampa=live wave20_pool=4/4 staged_excluded=4/4 zero_fetch=true zero_innerHTML=true"
     )
 
 

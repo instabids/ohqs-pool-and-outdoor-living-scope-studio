@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>OHQS Pool, Leak &amp; Outdoor Living Scope Studio — OHQS v1.13.0</title>
+    <title>OHQS Pool, Leak &amp; Outdoor Living Scope Studio — OHQS v1.14.0</title>
     <meta
       name="description"
-      content="Zero-dependency, zero-cookie, zero-fetch client-side Pool, Leak Detection, Lawn/Turf, Deck &amp; Fence Scope Studio powered by OHQS v1.13.0 (75 adaptive trade packs, 73 5-module packs, 77 municipal .gov overlays across 45 U.S. states + DC / 63 cities) with adaptive light-job UX and 1-tap Send to Any Contractor exports."
+      content="Zero-dependency, zero-cookie, zero-fetch client-side Pool, Leak Detection, Lawn/Turf, Deck &amp; Fence Scope Studio powered by OHQS v1.14.0 (83 adaptive trade packs, 81 5-module packs, 77 municipal .gov overlays across 45 U.S. states + DC / 63 cities) with adaptive light-job UX and 1-tap Send to Any Contractor exports."
     />
     <style>
       :root {
@@ -72,10 +72,10 @@
   <body>
     <header class="hero">
       <div class="wrap">
-        <p class="eyebrow">InstaBids Open Source · OHQS v1.13.0 · Zero Storage · Zero Fetch</p>
+        <p class="eyebrow">InstaBids Open Source · OHQS v1.14.0 · Zero Storage · Zero Fetch</p>
         <h1>Pool, Leak &amp; Outdoor Living Adaptive Scope Studio</h1>
         <p class="lead">
-          Build one written project scope across the complete Wave 20 Pool &amp; Leak family, Lawn/Artificial Turf, Deck, Fence, Concrete, and Tree scopes — plus all 75 OHQS v1.13.0 adaptive packs and 77 flagship municipal <code>.gov</code> permit overlays across 45 U.S. states + DC (63 cities, incl. Phoenix, AZ &amp; Tampa, FL). Automatically hides permit clutter on <code>light</code> / no-permit jobs and exports 1-tap offline <strong>Send to Any Contractor</strong> packets for anonymous <code>Bidder A / Bidder B / Bidder C</code> comparisons.
+          Build one written project scope across the complete Wave 20 Pool &amp; Leak family, Lawn/Artificial Turf, Deck, Fence, Concrete, and Tree scopes — plus all 83 OHQS v1.14.0 adaptive packs and 77 flagship municipal <code>.gov</code> permit overlays across 45 U.S. states + DC (63 cities, incl. Phoenix, AZ &amp; Tampa, FL). Automatically hides permit clutter on <code>light</code> / no-permit jobs and exports 1-tap offline <strong>Send to Any Contractor</strong> packets for anonymous <code>Bidder A / Bidder B / Bidder C</code> comparisons.
         </p>
         <div class="links">
           <a class="primary" href="https://instabids.ai/us/scope-checklists/contractor-bid-sheet-builder" rel="nofollow noopener noreferrer">Live Bid-Sheet Builder</a>
@@ -89,15 +89,15 @@
     </header>
 
     <main class="wrap">
-      <section class="stats no-print" aria-label="OHQS v1.13.0 bundled counts">
-        <div class="stat"><strong>75 / 73</strong><span>OHQS v1.13.0 Adaptive Forms / 5-Module Packs</span></div>
+      <section class="stats no-print" aria-label="OHQS v1.14.0 bundled counts">
+        <div class="stat"><strong>83 / 81</strong><span>OHQS v1.14.0 Adaptive Forms / 5-Module Packs</span></div>
         <div class="stat"><strong>77 / 63</strong><span>Flagship .gov Overlays (45 States + DC / 63 Cities)</span></div>
         <div class="stat"><strong>Pool + Outdoor</strong><span>6 Pool/Leak Packs + Lawn, Turf, Deck, Fence, Tree</span></div>
         <div class="stat"><strong>Bidder A / B / C</strong><span>Pre-Pick Anonymity · Zero Prices · Zero Cookies</span></div>
       </section>
 
       <section class="card">
-        <h2>1. Pick a Pool, Outdoor Living, or Home Trade Scope (75 OHQS v1.13.0 Packs)</h2>
+        <h2>1. Pick a Pool, Outdoor Living, or Home Trade Scope (83 OHQS v1.14.0 Packs)</h2>
         <p class="sub">
           Compare how adaptive <code>complexity_tier</code> and <code>permit_relevance</code> streamline routine jobs (<code>pool_service.maintenance</code>, <code>lawn_mowing.maintenance</code>) while surfacing full pool-barrier, fence, deck, and bonding submittal checklists on structural jobs.
         </p>
@@ -108,8 +108,8 @@
           <div id="outdoor-pills" class="pill-group"></div>
         </div>
         <div class="toolbar no-print">
-          <label for="pack-select" style="font-size:0.84rem;font-weight:600;">All 75 Packs:</label>
-          <select id="pack-select" aria-label="Select any of the 75 OHQS v1.13.0 packs"></select>
+          <label for="pack-select" style="font-size:0.84rem;font-weight:600;">All 83 Packs:</label>
+          <select id="pack-select" aria-label="Select any of the 83 OHQS v1.14.0 packs"></select>
           <label for="project-title" style="font-size:0.84rem;font-weight:600;">Project Label:</label>
           <input id="project-title" type="text" placeholder="Backyard pool &amp; fence scope (no PII)" size="28" />
           <button type="button" id="btn-print" class="btn primary">Send to Any Contractor: Print / PDF</button>
@@ -200,7 +200,7 @@
       </section>
 
       <footer>
-        Studio code: <strong>MIT License</strong>. Bundled OHQS v1.13.0 packs &amp; municipal `.gov` overlays: <strong>CC BY 4.0</strong> by
+        Studio code: <strong>MIT License</strong>. Bundled OHQS v1.14.0 packs &amp; municipal `.gov` overlays: <strong>CC BY 4.0</strong> by
         <strong>InstaBids Labs, Inc.</strong> (<a href="https://instabids.ai" rel="nofollow noopener noreferrer">instabids.ai</a>).
         Informational public-record summaries only — not legal advice. InstaBids does not check, verify, or require contractor licenses or insurance.
       </footer>
@@ -413,7 +413,7 @@
           const ov = DATA.overlays.find((o) => o.overlay_id === state.overlayId) || DATA.overlays[0];
           const isLightNoPermit = trade.complexity_tier === "light" || trade.permit_relevance === "none";
           return {
-            standard: "OHQS v1.13.0",
+            standard: "OHQS v1.14.0",
             project_label: (el("project-title").value || "").trim() || ("Written Scope — " + trade.pack_id),
             pack_id: trade.pack_id,
             job_mode: trade.job_mode,
