@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Run Python validator (OHQS v1.16.0 91/89/77, widened §3.5 safety, DOM & link hygiene)
+      - name: Run Python validator (OHQS v1.17.0 95/93/77, widened §3.5 safety, DOM & link hygiene)
         run: python3 tests/validate_pool_outdoor_studio.py
       - name: Verify JS syntax with Node vm.Script
         run: |
